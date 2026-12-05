@@ -9,7 +9,7 @@ I built this as a portfolio project based on the kind of plan calculation servic
 insurance work. It contains no proprietary code, and all plans, limits, rates and sample data in this
 repository are fictional.
 
-Java 17, Spring Boot 3.3, Maven. A C++17 program in `tools/oracle` checks the golden dataset
+Java 17, Spring Boot 3.5, Maven. A C++17 program in `tools/oracle` checks the golden dataset
 independently of the Java code.
 
 ## The problem
