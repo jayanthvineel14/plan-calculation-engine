@@ -1,0 +1,6 @@
+# The image only needs the Maven project and the health probe; everything else stays out of the
+# build context (git metadata, build output, the C++ oracle, CI files, docs).
+*
+!pom.xml
+!src
+!docker

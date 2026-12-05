@@ -1,0 +1,94 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Java build and tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+
+      - name: Build and test
+        run: mvn -B verify
+
+      - name: Upload test reports
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: surefire-reports
+          path: target/surefire-reports/
+
+  golden-oracle:
+    name: C++ golden oracle
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Recompute the golden datasets with the C++ oracle
+        run: scripts/verify-golden.sh
+
+  shellcheck:
+    name: ShellCheck
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install ShellCheck if missing
+        run: command -v shellcheck >/dev/null || { sudo apt-get update && sudo apt-get install -y shellcheck; }
+
+      - name: Lint shell scripts
+        run: shellcheck scripts/*.sh docker/*.sh
+
+  docker:
+    name: Docker image
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Lint Dockerfile
+        run: docker run --rm -i hadolint/hadolint:v2.12.0 < Dockerfile
+
+      - name: Validate Compose file
+        run: docker compose config -q
+
+      - name: Build image
+        run: docker build -t plan-calculation-engine:local .
+
+      - name: Start with Compose and wait until healthy
+        run: docker compose up -d --no-build --wait --wait-timeout 180
+
+      - name: Smoke test the running container
+        run: |
+          effective="$(date -u -d '+7 days' +%F)"
+          curl -fsS -X POST http://localhost:8080/api/v1/quotes \
+            -H 'Content-Type: application/json' \
+            -d "{\"dateOfBirth\":\"1985-04-12\",\"coverageAmount\":250000,\"planCode\":\"STANDARD\",\"termYears\":1,\"effectiveDate\":\"${effective}\",\"billingFrequency\":\"MONTHLY\"}" \
+            | tee response.json
+          echo
+          grep -q '"eligible":true' response.json
+
+      - name: Show container logs
+        if: failure()
+        run: docker compose logs
+
+      - name: Stop
+        if: always()
+        run: docker compose down
