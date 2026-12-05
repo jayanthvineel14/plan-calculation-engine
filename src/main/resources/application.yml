@@ -1,0 +1,28 @@
+spring:
+  application:
+    name: plan-calculation-engine
+  jackson:
+    # Leave out absent sections (for example "premium" on an ineligible quote) instead of writing null.
+    default-property-inclusion: non_null
+    deserialization:
+      # Reject 1.5 for an integer field instead of silently truncating it to 1.
+      accept-float-as-int: false
+
+server:
+  port: 8080
+  shutdown: graceful
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      probes:
+        enabled: true
+
+plancalc:
+  # Business time zone used to decide "today" for the effective-date window.
+  time-zone: America/Toronto
+  rate-tables: classpath:rates/rate-tables.json
