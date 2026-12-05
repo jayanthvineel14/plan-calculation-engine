@@ -4,7 +4,12 @@ import dev.vineel.plancalc.core.eligibility.EligibilityContext;
 import dev.vineel.plancalc.core.eligibility.EligibilityFinding;
 import dev.vineel.plancalc.core.plan.PlanCatalog;
 import dev.vineel.plancalc.core.plan.PlanCode;
+import dev.vineel.plancalc.core.rating.RateTableReader;
+import dev.vineel.plancalc.core.rating.RateTableSet;
 
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.UncheckedIOException;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
@@ -20,6 +25,18 @@ public final class CoreFixtures {
     public static final LocalDate AS_OF = LocalDate.of(2026, 2, 15);
 
     private CoreFixtures() {
+    }
+
+    /** The rate tables shipped with the service ({@code src/main/resources/rates/rate-tables.json}). */
+    public static RateTableSet productionRates() {
+        try (InputStream in = CoreFixtures.class.getResourceAsStream("/rates/rate-tables.json")) {
+            if (in == null) {
+                throw new IllegalStateException("rates/rate-tables.json is not on the classpath");
+            }
+            return RateTableReader.read(in);
+        } catch (IOException e) {
+            throw new UncheckedIOException(e);
+        }
     }
 
     public static EligibilityContext context(PlanCode plan, int age, String coverage, int termYears) {

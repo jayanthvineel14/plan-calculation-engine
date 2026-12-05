@@ -1,0 +1,72 @@
+{
+  "description": "Fictional sample rates for demonstration only. Not actuarial data.",
+  "currency": "CAD",
+  "versions": [
+    {
+      "effectiveFrom": "2024-01-01",
+      "termFactors": { "1": 1.00, "3": 1.04, "5": 1.07 },
+      "plans": {
+        "STANDARD": [
+          { "minAge": 18, "maxAge": 29, "ratePerThousand": 0.9150 },
+          { "minAge": 30, "maxAge": 39, "ratePerThousand": 1.2275 },
+          { "minAge": 40, "maxAge": 49, "ratePerThousand": 2.1340 },
+          { "minAge": 50, "maxAge": 59, "ratePerThousand": 4.4825 },
+          { "minAge": 60, "maxAge": 64, "ratePerThousand": 7.9610 },
+          { "minAge": 65, "maxAge": 69, "ratePerThousand": 12.3755 }
+        ],
+        "SENIOR": [
+          { "minAge": 50, "maxAge": 59, "ratePerThousand": 5.1125 },
+          { "minAge": 60, "maxAge": 64, "ratePerThousand": 8.7340 },
+          { "minAge": 65, "maxAge": 69, "ratePerThousand": 13.2280 },
+          { "minAge": 70, "maxAge": 74, "ratePerThousand": 19.8465 },
+          { "minAge": 75, "maxAge": 79, "ratePerThousand": 29.3120 },
+          { "minAge": 80, "maxAge": 85, "ratePerThousand": 43.6075 }
+        ]
+      }
+    },
+    {
+      "effectiveFrom": "2025-07-01",
+      "termFactors": { "1": 1.00, "3": 1.04, "5": 1.08 },
+      "plans": {
+        "STANDARD": [
+          { "minAge": 18, "maxAge": 29, "ratePerThousand": 0.9475 },
+          { "minAge": 30, "maxAge": 39, "ratePerThousand": 1.2690 },
+          { "minAge": 40, "maxAge": 49, "ratePerThousand": 2.2105 },
+          { "minAge": 50, "maxAge": 59, "ratePerThousand": 4.6380 },
+          { "minAge": 60, "maxAge": 64, "ratePerThousand": 8.2415 },
+          { "minAge": 65, "maxAge": 69, "ratePerThousand": 12.8090 }
+        ],
+        "SENIOR": [
+          { "minAge": 50, "maxAge": 59, "ratePerThousand": 5.2920 },
+          { "minAge": 60, "maxAge": 64, "ratePerThousand": 9.0395 },
+          { "minAge": 65, "maxAge": 69, "ratePerThousand": 13.6910 },
+          { "minAge": 70, "maxAge": 74, "ratePerThousand": 20.5410 },
+          { "minAge": 75, "maxAge": 79, "ratePerThousand": 30.3380 },
+          { "minAge": 80, "maxAge": 85, "ratePerThousand": 45.1340 }
+        ]
+      }
+    },
+    {
+      "effectiveFrom": "2027-01-01",
+      "termFactors": { "1": 1.00, "3": 1.05, "5": 1.09 },
+      "plans": {
+        "STANDARD": [
+          { "minAge": 18, "maxAge": 29, "ratePerThousand": 0.9805 },
+          { "minAge": 30, "maxAge": 39, "ratePerThousand": 1.3135 },
+          { "minAge": 40, "maxAge": 49, "ratePerThousand": 2.2880 },
+          { "minAge": 50, "maxAge": 59, "ratePerThousand": 4.8005 },
+          { "minAge": 60, "maxAge": 64, "ratePerThousand": 8.5300 },
+          { "minAge": 65, "maxAge": 69, "ratePerThousand": 13.2575 }
+        ],
+        "SENIOR": [
+          { "minAge": 50, "maxAge": 59, "ratePerThousand": 5.4775 },
+          { "minAge": 60, "maxAge": 64, "ratePerThousand": 9.3560 },
+          { "minAge": 65, "maxAge": 69, "ratePerThousand": 14.1700 },
+          { "minAge": 70, "maxAge": 74, "ratePerThousand": 21.2600 },
+          { "minAge": 75, "maxAge": 79, "ratePerThousand": 31.4000 },
+          { "minAge": 80, "maxAge": 85, "ratePerThousand": 46.7135 }
+        ]
+      }
+    }
+  ]
+}
