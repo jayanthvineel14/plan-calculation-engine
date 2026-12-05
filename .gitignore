@@ -1,0 +1,28 @@
+# Maven
+target/
+
+# C++ oracle build output
+tools/oracle/build/
+build/
+*.o
+
+# Java
+*.class
+*.log
+hs_err_pid*
+
+# IDEs and editors
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+.factorypath
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local environment
+.env
